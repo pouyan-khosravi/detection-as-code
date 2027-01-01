@@ -134,7 +134,7 @@ This is what makes the difference between a folder of scripts and a pipeline: th
 ## Known limitations
 
 - The SQLite-based harness is a faithful model of rule matching, not the Wazuh rule engine itself. It catches logic regressions; decoder-level behaviour is verified separately with `wazuh-logtest`.
-- Sample events are currently synthetic, constructed to Wazuh's alert schema. Replacing them with telemetry captured from a live lab domain controller is the next milestone.
+- True-positive sample events are real Wazuh alerts captured from the live lab domain controller (cyberlab.lan) on 2027-01-01, by running each attack with impacket and pulling the resulting alert from `alerts.json`. Benign samples remain hand-crafted negatives that exercise each rule's filters (machine accounts, sync accounts, AES tickets), since those cases are defined by what must *not* fire. Validating against the real events already paid off: captured Kerberoasting used `TicketOptions 0x40810010`, so the rule was changed to key on the RC4 downgrade rather than a fixed options value.
 - Deployment is manual. CI produces importable query artifacts; they are loaded into the indexer by hand, since a home lab is not reachable from GitHub-hosted runners.
 
 ---
@@ -142,7 +142,6 @@ This is what makes the difference between a folder of scripts and a pipeline: th
 ## Roadmap
 
 - Golden Ticket detection (T1558.001) with matching sample pair
-- Replace synthetic samples with captured lab telemetry
 - Self-hosted CI runner on the lab network for automated rule deployment
 - Upstream contribution of a rule to the SigmaHQ repository
 

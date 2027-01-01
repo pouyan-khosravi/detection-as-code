@@ -1,16 +1,16 @@
 [
   {
-    "agent": { "id": "001", "name": "NC-DC01" },
+    "agent": { "id": "001", "name": "LAB-DC01" },
     "data": {
       "win": {
         "system": {
           "channel": "Security",
-          "computer": "NC-DC01.naturacorp.lan",
+          "computer": "LAB-DC01.cyberlab.lan",
           "eventID": "4769",
           "providerName": "Microsoft-Windows-Security-Auditing"
         },
         "eventdata": {
-          "targetUserName": "p.khosravi@NATURACORP.LAN",
+          "targetUserName": "p.khosravi@CYBERLAB.LAN",
           "serviceName": "svc_sql",
           "ipAddress": "::ffff:192.168.20.42",
           "ticketOptions": "0x40810000",
@@ -21,18 +21,18 @@
     }
   },
   {
-    "agent": { "id": "001", "name": "NC-DC01" },
+    "agent": { "id": "001", "name": "LAB-DC01" },
     "data": {
       "win": {
         "system": {
           "channel": "Security",
-          "computer": "NC-DC01.naturacorp.lan",
+          "computer": "LAB-DC01.cyberlab.lan",
           "eventID": "4769",
           "providerName": "Microsoft-Windows-Security-Auditing"
         },
         "eventdata": {
-          "targetUserName": "NC-RDS01$@NATURACORP.LAN",
-          "serviceName": "NC-RDS01$",
+          "targetUserName": "LAB-FS01$@CYBERLAB.LAN",
+          "serviceName": "LAB-FS01$",
           "ipAddress": "::ffff:192.168.20.31",
           "ticketOptions": "0x40810000",
           "ticketEncryptionType": "0x17",
