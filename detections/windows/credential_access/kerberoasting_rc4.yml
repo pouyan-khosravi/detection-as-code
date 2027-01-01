@@ -5,7 +5,10 @@ description: |
     Detects a Kerberos service ticket (TGS) request encrypted with RC4-HMAC for a
     service principal backed by a user account. RC4 tickets are far cheaper to crack
     offline than AES, so attackers explicitly downgrade to RC4 when Kerberoasting.
-    Only low-noise in a domain baselined to AES.
+    Only low-noise in a domain baselined to AES. Keys on the RC4 downgrade rather
+    than a fixed TicketOptions value: real Kerberoasting captured in the lab
+    (impacket GetUserSPNs) produced TicketOptions 0x40810010, not the 0x40810000
+    often shown in examples, so matching exact options would miss live attacks.
 references:
     - https://attack.mitre.org/techniques/T1558/003/
 author: Pouyan Khosravi
@@ -20,7 +23,6 @@ detection:
     selection:
         EventID: 4769
         TicketEncryptionType: '0x17'
-        TicketOptions: '0x40810000'
     filter_machine_account:
         ServiceName|endswith: '$'
     filter_krbtgt:

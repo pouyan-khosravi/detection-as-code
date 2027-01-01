@@ -1,21 +1,41 @@
 [
   {
-    "agent": { "id": "001", "name": "NC-DC01" },
+    "agent": {
+      "id": "001",
+      "name": "LAB-DC01"
+    },
     "data": {
       "win": {
         "system": {
-          "channel": "Security",
-          "computer": "NC-DC01.naturacorp.lan",
+          "providerName": "Microsoft-Windows-Security-Auditing",
+          "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
           "eventID": "4768",
-          "providerName": "Microsoft-Windows-Security-Auditing"
+          "version": "0",
+          "level": "0",
+          "task": "14339",
+          "opcode": "0",
+          "keywords": "0x8020000000000000",
+          "systemTime": "2027-01-01T18:50:31.1446630Z",
+          "eventRecordID": "6427",
+          "processID": "676",
+          "threadID": "3324",
+          "channel": "Security",
+          "computer": "LAB-DC01.cyberlab.lan",
+          "severityValue": "AUDIT_SUCCESS",
+          "message": "\"A Kerberos authentication ticket (TGT) was requested.\r\n\r\nAccount Information:\r\n\tAccount Name:\t\tsvc_backup\r\n\tSupplied Realm Name:\tCYBERLAB.LAN\r\n\tUser ID:\t\t\tS-1-5-21-3985674205-839237937-1510864321-1105\r\n\r\nService Information:\r\n\tService Name:\t\tkrbtgt\r\n\tService ID:\t\tS-1-5-21-3985674205-839237937-1510864321-502\r\n\r\nNetwork Information:\r\n\tClient Address:\t\t::ffff:192.168.20.20\r\n\tClient Port:\t\t59798\r\n\r\nAdditional Information:\r\n\tTicket Options:\t\t0x50800000\r\n\tResult Code:\t\t0x0\r\n\tTicket Encryption Type:\t0x17\r\n\tPre-Authentication Type:\t0\r\n\r\nCertificate Information:\r\n\tCertificate Issuer Name:\t\t\r\n\tCertificate Serial Number:\t\r\n\tCertificate Thumbprint:\t\t\r\n\r\nCertificate information is only provided if a certificate was used for pre-authentication.\r\n\r\nPre-authentication types, ticket options, encryption types and result codes are defined in RFC 4120.\""
         },
         "eventdata": {
           "targetUserName": "svc_backup",
-          "targetDomainName": "NATURACORP.LAN",
-          "ipAddress": "::ffff:192.168.20.55",
-          "preAuthType": "0",
+          "targetDomainName": "CYBERLAB.LAN",
+          "targetSid": "S-1-5-21-3985674205-839237937-1510864321-1105",
+          "serviceName": "krbtgt",
+          "serviceSid": "S-1-5-21-3985674205-839237937-1510864321-502",
+          "ticketOptions": "0x50800000",
+          "status": "0x0",
           "ticketEncryptionType": "0x17",
-          "status": "0x0"
+          "preAuthType": "0",
+          "ipAddress": "::ffff:192.168.20.20",
+          "ipPort": "59798"
         }
       }
     }

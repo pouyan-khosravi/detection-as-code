@@ -1,23 +1,42 @@
 [
   {
-    "agent": { "id": "001", "name": "NC-DC01" },
+    "agent": {
+      "id": "001",
+      "name": "LAB-DC01"
+    },
     "data": {
       "win": {
         "system": {
-          "channel": "Security",
-          "computer": "NC-DC01.naturacorp.lan",
+          "providerName": "Microsoft-Windows-Security-Auditing",
+          "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
           "eventID": "4662",
-          "providerName": "Microsoft-Windows-Security-Auditing"
+          "version": "0",
+          "level": "0",
+          "task": "14080",
+          "opcode": "0",
+          "keywords": "0x8020000000000000",
+          "systemTime": "2027-01-01T18:50:31.5399905Z",
+          "eventRecordID": "6433",
+          "processID": "676",
+          "threadID": "784",
+          "channel": "Security",
+          "computer": "LAB-DC01.cyberlab.lan",
+          "severityValue": "AUDIT_SUCCESS",
+          "message": "\"An operation was performed on an object.\r\n\r\nSubject :\r\n\tSecurity ID:\t\tS-1-5-21-3985674205-839237937-1510864321-500\r\n\tAccount Name:\t\tAdministrator\r\n\tAccount Domain:\t\tCYBERLAB\r\n\tLogon ID:\t\t0x1FFF8E\r\n\r\nObject:\r\n\tObject Server:\t\tDS\r\n\tObject Type:\t\t%{19195a5b-6da0-11d0-afd3-00c04fd930c9}\r\n\tObject Name:\t\t%{674ddc3b-ac04-4d89-88fa-395846a5c17e}\r\n\tHandle ID:\t\t0x0\r\n\r\nOperation:\r\n\tOperation Type:\t\tObject Access\r\n\tAccesses:\t\tControl Access\r\n\t\t\t\t\r\n\tAccess Mask:\t\t0x100\r\n\tProperties:\t\tControl Access\r\n\t\t{1131f6aa-9c07-11d1-f79f-00c04fc2dcd2}\r\n\t{19195a5b-6da0-11d0-afd3-00c04fd930c9}\r\n\r\n\r\nAdditional Information:\r\n\tParameter 1:\t\t-\r\n\tParameter 2:\t\t\""
         },
         "eventdata": {
-          "subjectUserName": "p.khosravi",
-          "subjectDomainName": "NATURACORP",
-          "subjectLogonId": "0x9f4c1",
+          "subjectUserSid": "S-1-5-21-3985674205-839237937-1510864321-500",
+          "subjectUserName": "Administrator",
+          "subjectDomainName": "CYBERLAB",
+          "subjectLogonId": "0x1fff8e",
           "objectServer": "DS",
           "objectType": "%{19195a5b-6da0-11d0-afd3-00c04fd930c9}",
-          "objectName": "%{b1a2c3d4-1111-2222-3333-444455556666}",
+          "objectName": "%{674ddc3b-ac04-4d89-88fa-395846a5c17e}",
+          "operationType": "Object Access",
+          "handleId": "0x0",
+          "accessList": "%%7688",
           "accessMask": "0x100",
-          "properties": "%%7688\\n%{1131f6aa-9c07-11d1-f79f-00c04fc2dcd2}\\n%{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}"
+          "properties": "%%7688    {1131f6aa-9c07-11d1-f79f-00c04fc2dcd2}   {19195a5b-6da0-11d0-afd3-00c04fd930c9}"
         }
       }
     }
